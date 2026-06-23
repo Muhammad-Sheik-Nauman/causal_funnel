@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CausalFunnel — Demo Page</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffffff'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='%23000'%3EDS%3C/text%3E%3C/svg%3E" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111;
+      border-bottom: 1px solid #222;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    nav a {
+      color: #999;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 60px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #888;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: #fff;
+      color: #000;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+      border: none;
+      margin: 0 8px;
+    }
+
+    .btn:hover {
+      background: #ddd;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #444;
+      color: #ccc;
+    }
+
+    .btn-outline:hover {
+      border-color: #888;
+      color: #fff;
+      background: transparent;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      padding: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #141414;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 32px;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: #444;
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      color: #fff;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 60px 20px;
+      border-top: 1px solid #1a1a1a;
+      margin-top: 40px;
+    }
+
+    .cta-section h3 {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #444;
+      font-size: 0.8rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      padding: 20px 40px 40px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-item {
+      width: 200px;
+      height: 140px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .gallery-item:hover {
+      border-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>DemoStore</h1>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#cta">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to DemoStore</h2>
+    <p>This is a sample e-commerce page instrumented with the CausalFunnel tracking script. Click around to generate analytics events.</p>
+    <button class="btn" id="hero-cta">Get Started</button>
+    <button class="btn btn-outline" id="hero-secondary">Learn More</button>
+  </section>
+
+  <section class="features" id="features">
+    <div class="card" id="card-analytics">
+      <h3>Real-Time Analytics</h3>
+      <p>Track every user interaction as it happens. Page views, clicks, and more — all captured automatically.</p>
+    </div>
+    <div class="card" id="card-heatmap">
+      <h3>Click Heatmaps</h3>
+      <p>Visualize where users click the most. Identify hotspots and optimize your page layout accordingly.</p>
+    </div>
+    <div class="card" id="card-sessions">
+      <h3>Session Replay</h3>
+      <p>Review complete user journeys from first page load to final conversion. Understand the full story.</p>
+    </div>
+  </section>
+
+  <div class="gallery" id="gallery">
+    <div class="gallery-item" id="gallery-1">Product 1</div>
+    <div class="gallery-item" id="gallery-2">Product 2</div>
+    <div class="gallery-item" id="gallery-3">Product 3</div>
+    <div class="gallery-item" id="gallery-4">Product 4</div>
+  </div>
+
+  <section class="cta-section" id="cta">
+    <h3>Ready to get started?</h3>
+    <p>Start tracking user behavior on your site in under 5 minutes.</p>
+    <button class="btn" id="cta-signup">Sign Up Free</button>
+    <button class="btn btn-outline" id="cta-demo">Request Demo</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2024 DemoStore. This page is for testing CausalFunnel event tracking.</p>
+  </footer>
+
+  <!-- CausalFunnel Tracking Script -->
+  <script src="tracker.js" data-api="http://localhost:5000/api"></script>
+
+</body>
+</html>
