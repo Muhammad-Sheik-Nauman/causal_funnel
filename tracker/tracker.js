@@ -4,7 +4,7 @@
   // Get configuration (API Base URL) directly from the embedding script tag attributes
   var scripts = document.getElementsByTagName("script");
   var currentScript = scripts[scripts.length - 1];
-  var API_BASE = currentScript.getAttribute("data-api") || "http://localhost:5000/api";
+  var API_BASE = currentScript.getAttribute("data-api") || "https://causal-funnel.onrender.com/api";
 
   // Generate a standard RFC 4122 compliant UUID v4
   function generateId() {
